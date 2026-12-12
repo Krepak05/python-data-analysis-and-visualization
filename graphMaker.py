@@ -8,22 +8,20 @@ def umsatz_graph(filiale_var, umsatz, umsatz_durchschnitt_var):
     umsatz_minus = []
 
     for umsatzHeuteValue, umsatzDurchschnittValue in zip(umsatz, umsatz_durchschnitt_var):
-        if umsatzHeuteValue >= umsatzDurchschnittValue:
-            umsatz_plus.append(umsatzHeuteValue)
-        else:
-            umsatz_plus.append(0)
-            
-        if umsatzHeuteValue < umsatzDurchschnittValue:
+        if umsatzHeuteValue > umsatzDurchschnittValue:
+            umsatz_plus.append(umsatzHeuteValue)           
+        elif umsatzHeuteValue < umsatzDurchschnittValue:
             umsatz_minus.append(umsatzHeuteValue)
         else:
             umsatz_minus.append(0) 
+            umsatz_plus.append(0)
 
     plt.figure()
     plt.gca().set_axisbelow(True)
     plt.grid(True)
-    plt.bar(filiale_var, umsatz_plus, label="Heutiger Umsatz im Plus", color="green")
+    plt.bar(filiale_var, umsatz_plus, label="Heutiger Umsatz über dem Durchschnitt", color="green")
     plt.bar(filiale_var, umsatz_durchschnitt_var, label="Durchschnittlicher Umsatz", color="blue")
-    plt.bar(filiale_var, umsatz_minus, label="Heutiger Umsatz im Minus", color="red")
+    plt.bar(filiale_var, umsatz_minus, label="Heutiger Umsatz unter dem Durchschnitt", color="red")
     plt.xlabel("Filiale")
     plt.ylabel("Umsatz in EUR")
     plt.title("Heutiger Umsatz pro Filiale")
