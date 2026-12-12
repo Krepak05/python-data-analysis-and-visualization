@@ -9,9 +9,11 @@ def umsatz_graph(filiale_var, umsatz, umsatz_durchschnitt_var):
 
     for umsatzHeuteValue, umsatzDurchschnittValue in zip(umsatz, umsatz_durchschnitt_var):
         if umsatzHeuteValue > umsatzDurchschnittValue:
-            umsatz_plus.append(umsatzHeuteValue)           
+            umsatz_plus.append(umsatzHeuteValue)
+            umsatz_minus.append(0)           
         elif umsatzHeuteValue < umsatzDurchschnittValue:
             umsatz_minus.append(umsatzHeuteValue)
+            umsatz_plus.append(0)
         else:
             umsatz_minus.append(0) 
             umsatz_plus.append(0)
@@ -53,5 +55,37 @@ def gestohlene_artikel_graph(filiale, gestohlene_artikel_jahr_var):
     plt.show()
     plt.close()
 
+def abgeschriebene_artikel_heute_funktion(filiale_var, abgeschriebene_var, abgeshriebene_d_var):
+
+    plus = []
+    minus = []
+
+    for avValue, advValue in zip(abgeschriebene_var, abgeshriebene_d_var):
+        if avValue > advValue:
+            plus.append(avValue)
+            minus.append(0)
+        elif avValue < advValue:
+            minus.append(avValue)
+            plus.append(0)
+        else:
+            plus.append(0)
+            minus.append(0)
+
+    
+    plt.figure()
+    plt.grid(True)
+    plt.gca().set_axisbelow(True)
+    plt.bar(filiale_var, plus, color="red", label="Über dem Tagesdurchschnitt")
+    plt.bar(filiale_var, abgeshriebene_d_var, color="blue", label="Tagesdurchschnitt")
+    plt.bar(filiale_var, minus, color="green", label="Unter dem Tagesdurchschnitt")
+    plt.xlabel("Filiale")
+    plt.ylabel("Anzahl der abgeschriebenen Artikel")
+    plt.title("Heute abgeschriebene Artikel im Vergleich zum Tagesdurchschnitt")
+    plt.legend()
+    plt.savefig("abgeschriebene_artikel_tagesvergleich.png")
+    plt.show()
+    plt.close()
+
 umsatz_graph(filiale, umsatz_heute, umsatz_durchschnitt)
 gestohlene_artikel_graph(filiale, gestohlene_artikel_jahr)
+abgeschriebene_artikel_heute_funktion(filiale, abgeschriebene_artikel_heute, abgeschriebene_artikel_durchschnitt)
