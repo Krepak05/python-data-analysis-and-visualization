@@ -86,6 +86,35 @@ def abgeschriebene_artikel_heute_funktion(filiale_var, abgeschriebene_var, abges
     plt.show()
     plt.close()
 
+def umsatz_jahr_funktion(filiale_var, umsatz_jahr):
+    plt.figure(figsize=(10, 6))
+    plt.gca().set_axisbelow(True)
+    plt.grid(True)
+
+    umsatz_gesamt = f"{np.sum(umsatz_jahr):,.2f} EUR"
+    
+
+    plt.title(
+            f"Anteil der Filialen am Jahresumsatz: {umsatz_gesamt} EUR", fontsize=14, fontweight='bold'
+        )
+    plt.pie(umsatz_jahr, radius=3, frame=True, center=(4, 4), wedgeprops={"linewidth": 1, "edgecolor": "white"})
+    
+    labels = [
+        f"{name} ({wert:,.2f} EUR)"
+        for name, wert in zip(filiale_var, umsatz_jahr)
+    ]
+    
+    plt.legend(
+        labels,
+        title="Jahresumsatz pro Filiale",
+        loc="center left",
+        bbox_to_anchor=(1, 0.5)
+    )
+    plt.savefig("jahresumsatz_filialen.png")
+    plt.show()
+    plt.close()
+
 umsatz_graph(filiale, umsatz_heute, umsatz_durchschnitt)
 gestohlene_artikel_graph(filiale, gestohlene_artikel_jahr)
 abgeschriebene_artikel_heute_funktion(filiale, abgeschriebene_artikel_heute, abgeschriebene_artikel_durchschnitt)
+umsatz_jahr_funktion(filiale, umsatz_jahr)
